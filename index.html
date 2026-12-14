@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tap Tap: Reaction Time Game</title>
+<meta name="claude:search" content="A reaction-time game. Tap the big box as soon as it turns green and see your time in milliseconds. It tracks your best time and your average of the last ten tries. Bold colors, works on phone and desktop. Similar to a reaction time test or human benchmark.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tap Tap</h1>
+    <p class="sub">Tap the box the moment it turns green.</p>
+  </header>
+
+<div class="levels">
+  <button type="button" data-min="1500" data-range="2500" data-speed="150" data-jitter="0.6" data-size="110" data-decoy="0" class="lvl on">Normal</button>
+  <button type="button" data-min="2500" data-range="3000" data-speed="100" data-jitter="0.3" data-size="120" data-decoy="0" class="lvl">Easy</button>
+  <button type="button" data-min="500" data-range="1500" data-speed="220" data-jitter="1.0" data-size="75" data-decoy="1" class="lvl">Hard</button>
+</div>
+  <div class="modes">
+    <button type="button" data-mode="free" class="mode on">Free play</button>
+    <button type="button" data-mode="bo5" class="mode">Best of 5</button>
+  </div>
+  <p id="roundinfo">Free play</p>
+  <div id="field" class="field">
+    <div id="decoy" hidden></div>
+    <button id="arena" data-state="idle" aria-live="polite"><span id="big">Ready?</span></button>
+  </div>
+  <p id="msg">Tap anywhere in the box to start. Press space on a keyboard.</p>
+
+  <section class="stats" aria-label="Your stats">
+    <div class="stat"><b id="best">–</b><span>Best (ms)</span></div>
+    <div class="stat"><b id="avg">–</b><span>Average of last 10</span></div>
+    <div class="stat"><b id="count">0</b><span>Attempts</span></div>
+  </section>
+
+  <section class="recent">
+    <h2>Last 10 times</h2>
+    <div id="chips"><span class="empty">Your times will show up here.</span></div>
+  </section>
+
+  <section class="recent">
+    <h2>Progress (shorter bar = faster)</h2>
+    <div id="bars" class="bars"></div>
+  </section>
+
+  <section class="recent">
+    <h2>Top 5 times</h2>
+    <ol id="top5" class="top5"></ol>
+  </section>
+
+  <div class="actions">
+    <button id="reset" type="button">Reset scores</button>
+    <button id="share" type="button">Share score</button>
+  </div>
+</main>
+
+<div id="popup" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="pcard" id="pcard">
+    <h2 id="pTitle"></h2>
+    <p id="pMsg"></p>
+    <div class="pbtns">
+      <button id="pClose" type="button">Close</button>
+      <button id="pAgain" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
